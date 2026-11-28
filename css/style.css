@@ -1,6 +1,37 @@
-/* 3.1 Variáveis de cores e fontes, reset e estilos globais (André) */
+/* 3.1 Variáveis de cores e fontes, reset e estilos globais */
 :root {
-  /* Preencher com as cores e fontes do Figma (tarefa 1.3) */
+  /* Brand */
+  --brand-orange-light: #F67841;
+  --brand-orange: #F3541C;
+  --brand-orange-dark: #E43A12;
+  --brand-blue: #2135A6;
+
+  /* Text */
+  --text-primary: #292524;
+  --text-secondary: #57534E;
+  --text-tertiary: #8F8881;
+  --text-highlight: #E43A12;
+
+  /* Surface */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #FEE7D6;
+  --surface-disabled: #E7E5E4;
+
+  /* Stroke */
+  --stroke-default: #D6D3D1;
+  --stroke-highlight: #F3541C;
+
+  /* Semantic */
+  --semantic-error: #DC2626;
+
+  /* Tipografia (Poppins) */
+  --font-family: 'Poppins', sans-serif;
+  --heading1: 700 32px/120% var(--font-family);
+  --heading2: 700 24px/120% var(--font-family);
+  --heading3: 700 20px/120% var(--font-family);
+  --heading4: 700 16px/120% var(--font-family);
+
+  --radius: 6px;
 }
 
 *,
@@ -11,10 +42,330 @@
   box-sizing: border-box;
 }
 
-/* 3.2 Layout geral da página (André) */
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  -webkit-font-smoothing: antialiased;
+}
 
-/* 3.3 Estilo dos campos (André) */
+img {
+  display: block;
+  max-width: 100%;
+}
 
-/* 3.4 Estilo dos botões (André) */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
 
-/* 3.5 Estilo de erro (André) */
+/* 3.2 Layout geral da página */
+.pagina {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.conteudo {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 40px;
+}
+
+.form-header {
+  margin-bottom: 40px;
+}
+
+.form-header h1 {
+  font: var(--heading2);
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  color: var(--text-secondary);
+  line-height: 150%;
+}
+
+.section-title {
+  font: var(--heading4);
+  margin-bottom: 20px;
+}
+
+.visual-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 40px;
+  background-color: var(--brand-blue);
+}
+
+.ilustracao {
+  width: min(100%, 420px);
+  /* Em telas baixas a ilustração encolhe para o logo continuar visível */
+  max-height: calc(100vh - 180px);
+  object-fit: contain;
+  min-height: 0;
+}
+
+.logo {
+  width: min(60%, 170px);
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  /* No celular o painel vira uma faixa azul no topo, só com o logo */
+  .visual-panel {
+    position: static;
+    order: -1;
+    height: auto;
+    padding: 20px;
+  }
+
+  .ilustracao {
+    display: none;
+  }
+
+  .conteudo {
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* 3.3 Estilo dos campos */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.campo label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius);
+  background-color: var(--surface-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: var(--text-tertiary);
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--stroke-highlight);
+  box-shadow: 0 0 0 3px var(--surface-secondary);
+}
+
+.campo select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background: var(--surface-primary) url('../assets/imgs/arrow-down.svg') no-repeat right 12px center / 24px;
+}
+
+.campo-termos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 32px 0 48px;
+}
+
+/* Alinha a mensagem de erro com o texto, não com o checkbox */
+.campo-termos .mensagem-erro {
+  padding-left: 28px;
+}
+
+.terms-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-secondary);
+  line-height: 150%;
+}
+
+.terms-group input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--brand-orange);
+  cursor: pointer;
+}
+
+.terms-group label {
+  cursor: pointer;
+}
+
+.terms-group a {
+  color: var(--text-highlight);
+  text-decoration: none;
+}
+
+.terms-group a:hover {
+  text-decoration: underline;
+}
+
+/* 3.4 Estilo dos botões */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--brand-orange-dark);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--surface-secondary);
+  outline-offset: 2px;
+}
+
+.btn-cancel {
+  background-color: var(--surface-primary);
+  color: var(--brand-orange-dark);
+}
+
+.btn-cancel:hover {
+  background-color: var(--surface-secondary);
+}
+
+.btn-submit {
+  background-color: var(--brand-orange-dark);
+  color: var(--surface-primary);
+}
+
+.btn-submit:hover {
+  background-color: var(--brand-orange);
+  border-color: var(--brand-orange);
+}
+
+/* 3.5 Estilo de erro*/
+.mensagem-erro {
+  font-size: 12px;
+  color: var(--semantic-error);
+}
+
+.mensagem-erro:empty {
+  display: none;
+}
+
+.campo.erro input,
+.campo.erro input:focus {
+  border-color: var(--semantic-error);
+}
+
+.campo.erro input:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.campo-termos.erro input {
+  outline: 1px solid var(--semantic-error);
+  outline-offset: 1px;
+}
+
+/* Modal de sucesso */
+.modal {
+  width: min(100% - 40px, 400px);
+  margin: auto;
+  padding: 40px 32px 32px;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--text-primary);
+  box-shadow: 0 20px 48px rgba(41, 37, 36, 0.2);
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modal-entrar 0.25s ease-out;
+}
+
+.modal::backdrop {
+  background-color: rgba(41, 37, 36, 0.5);
+}
+
+.modal-icone {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+}
+
+.modal-titulo {
+  font: var(--heading3);
+  margin-bottom: 8px;
+}
+
+.modal-texto {
+  color: var(--text-secondary);
+  line-height: 150%;
+  margin-bottom: 28px;
+}
+
+.modal-botao {
+  width: 100%;
+}
+
+@keyframes modal-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] {
+    animation: none;
+  }
+}
