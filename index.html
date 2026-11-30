@@ -12,7 +12,7 @@
 <body>
   <div class="pagina">
     <main class="conteudo">
-      <!-- 2.1 Cabeçalho e título/textos da página (Maria) -->
+      <!-- 2.1 Cabeçalho e título/textos da página  -->
       <header class="form-header">
         <h1>Formulário de inscrição</h1>
         <p class="form-subtitle">
@@ -23,7 +23,7 @@
       <form id="formulario" novalidate>
         <h2 class="section-title">Informações do participante</h2>
 
-        <!-- 2.2 Campos de dados pessoais (Maria) -->
+        <!-- 2.2 Campos de dados pessoais -->
         <div class="campo">
           <label for="nome">Nome completo</label>
           <input type="text" id="nome" name="nome" placeholder="Maria Silva" autocomplete="name">
@@ -32,7 +32,8 @@
         <div class="campo">
           <label for="data-nascimento">Data de nascimento</label>
           <input type="text" id="data-nascimento" name="data-nascimento" placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric" autocomplete="bday">
-          <!-- 2.5 Span de erro (Maria) -->
+          
+          <!-- 2.5 Span de erro -->
           <span class="mensagem-erro" id="erro-data-nascimento" aria-live="polite"></span>
         </div>
 
@@ -53,7 +54,7 @@
           </select>
         </div>
 
-        <!-- 2.3 Campos de contato (Maria) -->
+        <!-- 2.3 Campos de contato -->
         <div class="campo">
           <label for="email">E-mail</label>
           <input type="email" id="email" name="email" placeholder="nome@email.com" autocomplete="email">
@@ -81,7 +82,7 @@
           <span class="mensagem-erro" id="erro-termos" aria-live="polite"></span>
         </div>
 
-        <!-- 2.4 Botões "Cancelar" e "Realizar inscrição" (Maria) -->
+        <!-- 2.4 Botões "Cancelar" e "Realizar inscrição" -->
         <div class="form-actions">
           <button type="button" class="btn btn-cancel" id="btn-cancelar">Cancelar</button>
           <button type="submit" class="btn btn-submit" id="btn-inscrever">Realizar inscrição</button>
